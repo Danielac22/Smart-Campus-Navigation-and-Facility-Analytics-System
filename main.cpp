@@ -58,6 +58,7 @@ void displayMenu() {
     cout << "11. Display level-order traversal\n";
     cout << "12. Display department statistics\n";
     cout << "13. Add a department\n";
+    cout << "14. Search for a department by name\n";
 
     cout << "\n0. Exit\n";
     cout << "====================================\n";
@@ -189,6 +190,19 @@ int main() {
             }
             else {
                 departmentTree.addDepartment(name, parent);
+            }
+            break;
+        }
+        case 14: {
+            string name;
+            cout << "Enter department name to search: ";
+            getline(cin, name);
+
+            if (name.empty()) {
+                cout << "Department name cannot be blank.\n";
+            }
+            else {
+                departmentTree.searchDepartment(name);
             }
             break;
         }

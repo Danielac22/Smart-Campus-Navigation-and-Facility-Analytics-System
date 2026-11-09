@@ -27,8 +27,9 @@ public:
 
     void addDepartment(const string& name, const string& parentName);
     void loadDepartments(const string& filename);
+    void searchDepartment(const string& name) const;
 
-    void preorderTraversal(DepartmentNode* node) const;
+    void preorderTraversal(DepartmentNode* node, int depth = 0) const;
     void postorderTraversal(DepartmentNode* node) const;
     void levelOrderTraversal() const;
 

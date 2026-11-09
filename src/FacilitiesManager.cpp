@@ -128,7 +128,10 @@ bool FacilityManager::loadFacilities(const string& filename) {
     file.close();
 
     cout << filename << ": " << accepted
-         << " accepted, " << rejected << " rejected." << endl;
+        << " accepted, " << rejected << " rejected." << endl;
+
+    cout << "Hash table collisions: "
+        << facilityTable.getCollisionCount() << endl;
 
     return true;
 }

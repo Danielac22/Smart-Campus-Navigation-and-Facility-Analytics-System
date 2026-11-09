@@ -5,6 +5,7 @@ using namespace std;
 HashTable::HashTable(int size) {
 
     tableSize = size;
+    collisionCount = 0;
     table.resize(tableSize);
 }
 
@@ -24,9 +25,13 @@ void HashTable::insert(const Facility& facility)
 {
     int index = hashFunction(facility.facilityID);
 
+    // Count a collision if this bucket is already occupied.
+    if (!table[index].empty()) {
+        collisionCount++;
+    }
+
     table[index].push_back(facility);
 }
-
 Facility* HashTable::searchByID(const string& id)
 {
     int index = hashFunction(id);
@@ -38,6 +43,10 @@ Facility* HashTable::searchByID(const string& id)
             return &facility;
         }
     }
-
     return nullptr;
+}
+
+int HashTable::getCollisionCount() const
+{
+    return collisionCount;
 }
