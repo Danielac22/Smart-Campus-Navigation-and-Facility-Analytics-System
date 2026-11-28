@@ -1,0 +1,290 @@
+﻿SMART CAMPUS NAVIGATION AND FACILITY ANALYTICS SYSTEM
+MILESTONE 1 - TEST RESULTS
+
+Date: November 26, 2026
+
+TESTING ENVIRONMENT
+Compiler: g++
+Compiler flags: -Wall -Wextra -g
+Build command:
+g++ -Wall -Wextra -g -Iinclude main.cpp src/*.cpp -o SmartCampus.exe
+
+============================================================
+1. FACILITY TESTS
+============================================================
+
+Test 1.1 - Load facilities
+Input: Load data/facilities.txt.
+Expected: 10 facilities accepted and 0 rejected.
+Actual: 10 facilities loaded.
+Result: PASS
+
+Test 1.2 - Display all facilities
+Input: Main menu option 1.
+Expected: Display all 10 facilities with their IDs, names, buildings, and categories.
+Actual: All 10 facilities displayed correctly; total facilities reported as 10.
+Result: PASS
+
+Test 1.3 - Search facility by ID
+Input: Main menu option 2; search for F001.
+Expected: Find Main Reading Room in Library, category Library.
+Actual: F001 was found with the correct information.
+Result: PASS
+
+Test 1.4 - Search facility by name
+Input: Main menu option 3; search for Room 101.
+Expected: Find both facilities with that name.
+Actual: F005 in Engineering Building and F007 in Business Building were returned.
+Result: PASS
+
+Test 1.5 - Search facility by category
+Input: Main menu option 4; search for Classroom.
+Expected: Find all facilities in the Classroom category.
+Actual: F005, F007, and F009 were returned.
+Result: PASS
+
+Test 1.6 - Facility category report
+Input: Main menu option 16.
+Expected: Count facilities in each category using the loaded data.
+Actual:
+Classroom: 3
+Computer Lab: 2
+Library: 2
+Recreation: 1
+Student Services Office: 1
+Tutoring Center: 1
+Result: PASS
+
+============================================================
+2. CAMPUS GRAPH TESTS
+============================================================
+
+Test 2.1 - Load campus graph data
+Input: Load buildings.txt and connections.txt.
+Expected: Load 7 buildings and 6 connections without rejected records.
+Actual: 7 buildings accepted, 0 rejected; 6 connections accepted, 0 rejected.
+Result: PASS
+
+Test 2.2 - Display campus graph
+Input: Main menu option 5.
+Expected: Display all buildings and their connections.
+Actual: All 7 buildings and their connections displayed correctly. Observatory showed no connections.
+Result: PASS
+
+Test 2.3 - Display graph counts and degrees
+Input: Main menu option 6.
+Expected: Display 7 buildings, 6 connections, and each building's degree.
+Actual:
+Library: 2
+Student Union: 3
+Science Building: 2
+Engineering Building: 1
+Business Building: 2
+Gym: 2
+Observatory: 0
+Result: PASS
+
+Test 2.4 - BFS reachability
+Input: Main menu option 7; start at Library.
+Expected: Display all buildings reachable from Library and their distances.
+Actual: 6 of 7 buildings were reached with correct distances. Observatory was not reachable.
+Result: PASS
+
+Test 2.5 - BFS with isolated building
+Input: Standalone graph test; start at Observatory.
+Expected: Only Observatory should be reachable.
+Actual: Observatory was the only reachable building.
+Result: PASS
+
+Test 2.6 - BFS with unknown building
+Input: Standalone graph test; use an unknown building name.
+Expected: Display an error instead of crashing.
+Actual: Unknown building was handled with an error message.
+Result: PASS
+
+Test 2.7 - Shortest path from a building to itself
+Input: Standalone graph test; Library to Library.
+Expected: Return a path of distance 0.
+Actual: Library to Library returned distance 0.
+Result: PASS
+
+Test 2.8 - Shortest path between connected buildings
+Input: Main menu option 8; Library to Engineering Building.
+Expected: Find a shortest path with distance 3.
+Actual: Library -> Student Union -> Science Building -> Engineering Building; distance 3.
+Result: PASS
+
+Test 2.9 - Shortest path with multiple shortest routes
+Input: Standalone graph test; Library to Gym.
+Expected: Return a shortest path with distance 2.
+Actual: A shortest path through Student Union was returned with distance 2.
+Result: PASS
+
+Test 2.10 - Shortest path with unknown buildings
+Input: Standalone graph test; use an unknown start or destination.
+Expected: Display an error instead of crashing.
+Actual: Unknown start and destination were handled with error messages.
+Result: PASS
+
+Test 2.11 - Shortest path between disconnected buildings
+Input: Standalone graph test; Library to Observatory.
+Expected: Report that no path exists.
+Actual: The program reported that no path exists.
+Result: PASS
+
+Test 2.12 - Graph connectivity report
+Input: Main menu option 17.
+Expected: Display total buildings, connections, highest degree, isolated buildings, and connected components.
+Actual:
+Total buildings: 7
+Total connections: 6
+Highest degree: 3 (Student Union)
+Isolated building: Observatory
+Connected components: 2
+Result: PASS
+
+============================================================
+3. DEPARTMENT TREE TESTS
+============================================================
+
+Test 3.1 - Load departments
+Input: Load data/departments.txt.
+Expected: Load 7 departments with the correct parent-child relationships.
+Actual: 7 departments loaded and 0 rejected.
+Result: PASS
+
+Test 3.2 - Display department hierarchy
+Input: Main menu option 11.
+Expected: Display the hierarchy with indentation showing parent-child relationships.
+Actual: All 7 departments displayed with the correct hierarchy and indentation.
+Result: PASS
+
+Test 3.3 - Preorder traversal
+Input: Main menu option 12.
+Expected: Visit the root before its children.
+Actual: University, College of Engineering, Computer Science, Electrical Engineering, College of Science, Mathematics, Physics.
+Result: PASS
+
+Test 3.4 - Postorder traversal
+Input: Main menu option 13.
+Expected: Visit children before their parent.
+Actual: Computer Science, Electrical Engineering, College of Engineering, Mathematics, Physics, College of Science, University.
+Result: PASS
+
+Test 3.5 - Level-order traversal
+Input: Main menu option 14.
+Expected: Visit departments level by level using a queue.
+Actual: University, College of Engineering, College of Science, Computer Science, Electrical Engineering, Mathematics, Physics.
+Result: PASS
+
+Test 3.6 - Department statistics
+Input: Main menu option 15.
+Expected: Report total departments, leaf departments, and tree height.
+Actual: 7 departments, 4 leaves, height 2.
+Result: PASS
+
+Test 3.7 - Add a department
+Input: Main menu option 9; add Data Analytics under College of Science.
+Expected: Add the department successfully.
+Actual: Department added successfully. The success message appeared once.
+Result: PASS
+
+Test 3.8 - Search for an added department
+Input: Main menu option 10; search for Data Analytics.
+Expected: Find the department and show its parent, child count, and depth.
+Actual: Data Analytics was found under College of Science with 0 children at depth 2.
+Result: PASS
+
+Test 3.9 - Empty department tree
+Input: Standalone DepartmentTreeEdgeTest.
+Expected: Empty tree reports 0 departments, 0 leaves, and height -1; level-order traversal handles the empty tree.
+Actual: All empty-tree checks passed.
+Result: PASS
+
+Test 3.10 - Root-only department tree
+Input: Standalone DepartmentTreeEdgeTest.
+Expected: One department, one leaf, height 0; traversals display the root.
+Actual: All root-only checks passed.
+Result: PASS
+
+============================================================
+4. MENU AND INPUT VALIDATION TESTS
+============================================================
+
+Test 4.1 - Main menu display
+Input: Run SmartCampus.exe.
+Expected: Display all 18 menu options with Exit as option 18.
+Actual: All 18 options displayed in the required order.
+Result: PASS
+
+Test 4.2 - Invalid menu input
+Input: Enter abc at the main menu.
+Expected: Display an invalid-choice message and return to the menu without crashing.
+Actual: "Invalid choice. Please try again." displayed; program returned to the menu.
+Result: PASS
+
+Test 4.3 - Blank building input
+Input: Main menu option 8; leave the start building blank.
+Expected: Reject blank building names.
+Actual: "Building names cannot be blank." displayed.
+Result: PASS
+
+Test 4.4 - Exit program
+Input: Main menu option 18.
+Expected: Exit the program normally.
+Actual: "Exiting Smart Campus System." displayed and the program ended.
+Result: PASS
+
+============================================================
+5. BUILD AND MEMORY MANAGEMENT
+============================================================
+
+Test 5.1 - Compile integrated program
+Input:
+g++ -Wall -Wextra -g -Iinclude main.cpp src/*.cpp -o SmartCampus.exe
+
+Expected: Compile successfully without errors or warnings.
+Actual: Compilation completed successfully.
+Result: PASS
+
+Test 5.2 - Compile and run standalone facilities test
+Input:
+g++ -Wall -Wextra -g -Iinclude src/FacilitiesManager.cpp src/HashTable.cpp tests/FacilitiesTest.cpp -o FacilitiesTest.exe
+.\FacilitiesTest.exe
+
+Expected: Facilities tests compile and run successfully.
+Actual: Facilities loaded and search/report tests passed.
+Result: PASS
+
+Test 5.3 - Compile and run standalone campus graph test
+Input:
+g++ -Wall -Wextra -g -Iinclude src/CampusGraph.cpp tests/CampusGraphTest.cpp -o CampusGraphTest.exe
+.\CampusGraphTest.exe
+
+Expected: Graph tests compile and run successfully.
+Actual: Graph loading, degrees, BFS, shortest path, and connectivity tests passed.
+Result: PASS
+
+Test 5.4 - Compile and run standalone department tree test
+Input:
+g++ -Wall -Wextra -g -Iinclude src/DepartmentTree.cpp tests/DepartmentTreeTest.cpp -o DepartmentTreeTest.exe
+.\DepartmentTreeTest.exe
+
+Expected: Department loading, traversals, and statistics tests pass.
+Actual: All regular department tree tests passed.
+Result: PASS
+
+Test 5.5 - Compile and run department tree edge test
+Input:
+g++ -Wall -Wextra -g -Iinclude src/DepartmentTree.cpp tests/DepartmentTreeEdgeTest.cpp -o DepartmentTreeEdgeTest.exe
+.\DepartmentTreeEdgeTest.exe
+
+Expected: Empty-tree and root-only tests pass.
+Actual: Both edge cases passed.
+Result: PASS
+
+Note: Destructor behavior was reviewed in the DepartmentTree implementation. A separate memory-leak or sanitizer test was not recorded here.
+
+============================================================
+END OF TEST RESULTS
+============================================================

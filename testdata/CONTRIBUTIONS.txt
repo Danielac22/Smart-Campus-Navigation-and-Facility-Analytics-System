@@ -19,3 +19,18 @@ and calculate the height of the tree.
 Member A - Lucy Naggayi
 
 I worked on Facilities records: loading, searching and displaying them and I also created a custom hash table.
+
+
+Member C - Daniela Cortez: Reflection
+
+Working on the department tree helped me get a better understanding of how trees work and how departments can be organized by parent and child relationships. I worked on adding and searching for departments, displaying the tree, creating the three traversals, and calculating the department statistics.
+
+One thing I had to pay attention to was making sure everything worked with different tree sizes. I tested the regular department tree, an empty tree, and a tree with only the root department. I also added a destructor so the tree nodes are properly deleted when the program is finished. Overall, I learned more about using trees, queues, and recursion in C++.
+
+Code Review - Member B: Catarina Antonio
+
+I reviewed Catarina's campus graph code. I looked at how she used an adjacency list to connect buildings, how the program loads the building and connection files, and how BFS and shortest paths work.
+
+I also ran the graph tests. The graph loaded all seven buildings and six connections correctly. BFS found the buildings connected to the starting building, and the shortest-path tests returned the expected paths and distances. The connectivity report also correctly identified the Observatory as isolated and counted two connected components.
+
+Overall, the graph code worked as expected in the tests I ran, and I did not find any major problems.

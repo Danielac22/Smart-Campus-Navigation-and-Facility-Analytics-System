@@ -1,4 +1,5 @@
 
+
 #include <iostream>
 #include <string>
 #include <stdexcept>
@@ -34,34 +35,32 @@ int getMenuChoice() {
     }
 }
 
-// Display main menu.
+// Display the final main menu.
 void displayMenu() {
-    cout << "\n====================================\n";
-    cout << " SMART CAMPUS NAVIGATION SYSTEM\n";
-    cout << "====================================\n";
+    cout << "\n========================================\n";
+    cout << "   SMART CAMPUS NAVIGATION SYSTEM\n";
+    cout << "========================================\n";
 
-    cout << "\nFACILITIES\n";
     cout << "1. View all facilities\n";
-    cout << "2. Search for a facility by ID\n";
-    cout << "3. Search for a facility by name\n";
-    cout << "4. Search for a facility by category\n";
-    cout << "5. Display facility category report\n";
+    cout << "2. Search facility by ID\n";
+    cout << "3. Search facility by name\n";
+    cout << "4. Search facility by category\n";
+    cout << "5. View campus graph\n";
+    cout << "6. Display graph counts and degrees\n";
+    cout << "7. Find reachable buildings (BFS)\n";
+    cout << "8. Find shortest path (BFS)\n";
+    cout << "9. Add department\n";
+    cout << "10. Search department\n";
+    cout << "11. Display department hierarchy\n";
+    cout << "12. Preorder traversal\n";
+    cout << "13. Postorder traversal\n";
+    cout << "14. Level-order traversal\n";
+    cout << "15. Department statistics\n";
+    cout << "16. Facility category report\n";
+    cout << "17. Graph connectivity report\n";
+    cout << "18. Exit\n";
 
-    cout << "\nCAMPUS GRAPH\n";
-    cout << "6. Display campus graph\n";
-    cout << "7. Display graph statistics\n";
-    cout << "8. Find reachable buildings (BFS)\n";
-
-    cout << "\nDEPARTMENT TREE\n";
-    cout << "9. Display preorder traversal\n";
-    cout << "10. Display postorder traversal\n";
-    cout << "11. Display level-order traversal\n";
-    cout << "12. Display department statistics\n";
-    cout << "13. Add a department\n";
-    cout << "14. Search for a department by name\n";
-
-    cout << "\n0. Exit\n";
-    cout << "====================================\n";
+    cout << "========================================\n";
 }
 
 int main() {
@@ -95,69 +94,182 @@ int main() {
 
         case 2: {
             string id;
+
             cout << "Enter facility ID: ";
             getline(cin, id);
-            facilitiesManager.searchByID(id);
+
+            if (id.empty()) {
+                cout << "Facility ID cannot be blank.\n";
+            }
+            else {
+                facilitiesManager.searchByID(id);
+            }
             break;
         }
 
         case 3: {
             string name;
+
             cout << "Enter facility name: ";
             getline(cin, name);
-            facilitiesManager.searchByName(name);
+
+            if (name.empty()) {
+                cout << "Facility name cannot be blank.\n";
+            }
+            else {
+                facilitiesManager.searchByName(name);
+            }
             break;
         }
 
         case 4: {
             string category;
+
             cout << "Enter facility category: ";
             getline(cin, category);
-            facilitiesManager.searchByCategory(category);
+
+            if (category.empty()) {
+                cout << "Facility category cannot be blank.\n";
+            }
+            else {
+                facilitiesManager.searchByCategory(category);
+            }
             break;
         }
 
         case 5:
-            facilitiesManager.categoryReport();
-            break;
-
-        case 6:
             campusGraph.displayGraph();
             break;
 
-        case 7:
+        case 6:
             campusGraph.displayGraphStats();
             break;
 
-        case 8: {
+        case 7: {
             string building;
-            cout << "Enter building name: ";
+
+            cout << "Enter starting building: ";
             getline(cin, building);
-            campusGraph.bfsReachable(building);
+
+            if (building.empty()) {
+                cout << "Building name cannot be blank.\n";
+            }
+            else {
+                campusGraph.bfsReachable(building);
+            }
             break;
         }
 
-        case 9:
-            cout << "\nDepartment Preorder Traversal:\n";
+        case 8: {
+            string start;
+            string destination;
+
+            cout << "Enter starting building: ";
+            getline(cin, start);
+
+            cout << "Enter destination building: ";
+            getline(cin, destination);
+
+            if (start.empty() || destination.empty()) {
+                cout << "Building names cannot be blank.\n";
+            }
+            else {
+                campusGraph.shortestPath(start, destination);
+            }
+            break;
+        }
+
+        case 9: {
+            string name;
+            string parent;
+
+            cout << "Enter new department name: ";
+            getline(cin, name);
+
+            if (name.empty()) {
+                cout << "Department name cannot be blank.\n";
+                break;
+            }
+
+            if (departmentTree.getRoot() == nullptr) {
+                parent = "NONE";
+            }
+            else {
+                cout << "Enter parent department name: ";
+                getline(cin, parent);
+            }
+
+            if (parent.empty()) {
+                cout << "Parent department name cannot be blank.\n";
+                break;
+            }
+
+            string errorMessage;
+
+            if (departmentTree.addDepartment(name, parent, &errorMessage)) {
+                cout << "Department added successfully.\n";
+            }
+            else {
+                cout << "Error: " << errorMessage << endl;
+            }
+
+            break;
+        }
+
+        case 10: {
+            string name;
+
+            cout << "Enter department name to search: ";
+            getline(cin, name);
+
+            if (name.empty()) {
+                cout << "Department name cannot be blank.\n";
+            }
+            else {
+                departmentTree.searchDepartment(name);
+            }
+            break;
+        }
+
+        case 11:
+            cout << "\nDEPARTMENT HIERARCHY\n";
+
+            if (departmentTree.getRoot() == nullptr) {
+                cout << "No departments are loaded.\n";
+            }
+            else {
+                departmentTree.preorderTraversal(
+                    departmentTree.getRoot()
+                );
+            }
+            break;
+
+        case 12:
+            cout << "\nDEPARTMENT PREORDER TRAVERSAL\n";
+
             departmentTree.preorderTraversal(
                 departmentTree.getRoot()
             );
             break;
 
-        case 10:
-            cout << "\nDepartment Postorder Traversal:\n";
+        case 13:
+            cout << "\nDEPARTMENT POSTORDER TRAVERSAL\n";
+
             departmentTree.postorderTraversal(
                 departmentTree.getRoot()
             );
             break;
 
-        case 11:
-            cout << "\nDepartment Level-Order Traversal:\n";
+        case 14:
+            cout << "\nDEPARTMENT LEVEL-ORDER TRAVERSAL\n";
+
             departmentTree.levelOrderTraversal();
             break;
 
-        case 12: {
+        case 15: {
             DepartmentNode* root = departmentTree.getRoot();
+
+            cout << "\nDEPARTMENT STATISTICS\n";
 
             if (root == nullptr) {
                 cout << "No departments are loaded.\n";
@@ -175,39 +287,15 @@ int main() {
             break;
         }
 
-        case 13: {
-            string name;
-            string parent;
-
-            cout << "Enter new department name: ";
-            getline(cin, name);
-
-            cout << "Enter parent department name: ";
-            getline(cin, parent);
-
-            if (name.empty() || parent.empty()) {
-                cout << "Department name and parent cannot be blank.\n";
-            }
-            else {
-                departmentTree.addDepartment(name, parent);
-            }
+        case 16:
+            facilitiesManager.categoryReport();
             break;
-        }
-        case 14: {
-            string name;
-            cout << "Enter department name to search: ";
-            getline(cin, name);
 
-            if (name.empty()) {
-                cout << "Department name cannot be blank.\n";
-            }
-            else {
-                departmentTree.searchDepartment(name);
-            }
+        case 17:
+            campusGraph.connectivityReport();
             break;
-        }
 
-        case 0:
+        case 18:
             cout << "Exiting Smart Campus System.\n";
             break;
 
@@ -216,7 +304,7 @@ int main() {
             break;
         }
 
-    } while (choice != 0);
+    } while (choice != 18);
 
     return 0;
 }

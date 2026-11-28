@@ -5,29 +5,30 @@
 #include <string>
 #include <vector>
 
-using namespace std;
-
 struct DepartmentNode {
-    string name;
+    std::string name;
     DepartmentNode* parent;
-    vector<DepartmentNode*> children;
+    std::vector<DepartmentNode*> children;
 
-    DepartmentNode(string departmentName) {
-        name = departmentName;
-        parent = nullptr;
-    }
+    DepartmentNode(const std::string& departmentName)
+        : name(departmentName), parent(nullptr) {}
 };
 
 class DepartmentTree {
 private:
     DepartmentNode* root;
 
+    void destroyTree(DepartmentNode* node);
+
 public:
     DepartmentTree();
+    ~DepartmentTree();
 
-    void addDepartment(const string& name, const string& parentName);
-    void loadDepartments(const string& filename);
-    void searchDepartment(const string& name) const;
+    bool addDepartment(const std::string& name, const std::string& parentName,
+                       std::string* errorMessage = nullptr);
+
+    void loadDepartments(const std::string& filename);
+    void searchDepartment(const std::string& name) const;
 
     void preorderTraversal(DepartmentNode* node, int depth = 0) const;
     void postorderTraversal(DepartmentNode* node) const;
@@ -40,5 +41,4 @@ public:
     DepartmentNode* getRoot() const;
 };
 
-#endif 
-
+#endif

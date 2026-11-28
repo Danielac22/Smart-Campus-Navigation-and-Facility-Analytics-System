@@ -24,8 +24,10 @@ public:
     //Display graph.
     void displayGraph() const;
     void displayGraphStats() const;
+	void connectivityReport() const;
 
     void bfsReachable(const string& start) const;
+    void shortestPath(const string& start, const string& destination) const;
 };
 
 #endif

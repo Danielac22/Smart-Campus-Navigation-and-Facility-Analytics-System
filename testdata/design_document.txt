@@ -1,9 +1,59 @@
-Design Document - Milestone 1
+﻿# Design Document - Milestone 1
 
-Custom Hash Table:
+## 1. Custom Hash Table
 
-The facility database uses a custom hash table to store and search for campus facilities using IDs. The HashTable class uses a vector of lists (vector<list<Facility>>) with the initial capacity of 101 buckets.
+The facility database uses a custom hash table to store and search for campus facilities by their IDs. The HashTable class uses a vector of lists (`vector<list<Facility>>`) with an initial capacity of 101 buckets.
 
-The function processes each character of a facility ID by multiplying the current hash value by 31 and adding the character's value. The final index is calculated using the modulo operator with the table size. The hash formula is: hash = (hash * 31 + character) % tableSize, with the modulo applied after processing the key.
+The hash function processes each character in a facility ID by multiplying the current hash value by 31 and adding the character's value. The modulo operator is used with the table size to get the final index.
 
-The collision-handling strategy is separate chaining, meaning the facilities with the same hash index are stored in the same linked list. This approach was chosen 
+Collisions are handled using separate chaining. This means that if two facility IDs produce the same index, both facilities are stored in the same linked list. We chose this method because it allows multiple records to be stored at the same index without losing information.
+
+The facility manager uses the hash table to load facility records and search by ID, name, and category. It also generates reports showing how many facilities belong to each category.
+
+## 2. Campus Graph
+
+The campus navigation system uses an undirected graph to represent the buildings and the connections between them. Each building is a vertex, and each connection between two buildings is an edge.
+
+The graph is stored using an adjacency list. This keeps track of the buildings connected to each building without needing a large two-dimensional matrix.
+
+Breadth-First Search (BFS) is used to find which buildings can be reached from a starting building. It also keeps track of the distance from the starting building.
+
+The graph also uses BFS to find the shortest path between two buildings. The program handles cases such as an unknown building, a starting building that is also the destination, and buildings that are not connected.
+
+The graph also includes a connectivity report that displays the total number of buildings and connections, identifies the building or buildings with the highest degree, lists isolated buildings, and reports the number of connected components.
+
+We chose an adjacency list because it works well for this project, where buildings only connect to certain other buildings.
+
+## 3. Department Tree
+
+The department system uses a general tree to organize the university's academic departments. Each department is stored in a `DepartmentNode`, which contains its name, a pointer to its parent, and a list of child departments.
+
+The `DepartmentTree` class is responsible for adding, searching, and displaying departments. It also checks for duplicate department names and makes sure the parent department exists before adding a new department.
+
+The tree includes three traversal methods:
+
+- **Preorder:** Visits the parent department before its children.
+- **Postorder:** Visits the children before the parent department.
+- **Level-order:** Visits departments one level at a time using a queue.
+
+The program also calculates the total number of departments, the number of leaf departments, and the height of the tree.
+
+A destructor was added to delete the tree nodes and release the memory when the tree is no longer needed. This helps prevent memory leaks.
+
+## 4. Program Organization
+
+The project is divided into header files, source files, and test files. The header files contain class definitions and function declarations, while the source files contain the actual implementations.
+
+The main program connects the different parts of the system through an 18-option menu. Users can search and view facilities, display campus graph information, find reachable buildings and shortest paths, manage departments, and view reports.
+
+Campus information is loaded from text files in the `data` folder. This makes it possible to change the campus information without changing the program's source code.
+
+## 5. Testing
+
+Each main part of the project has its own test file. The tests check that the data loads correctly and that the main functions produce the expected results.
+
+The campus graph tests cover building connections, BFS, graph statistics, and shortest paths. The department tree tests cover adding departments, traversals, and tree statistics, including empty and root-only trees. The facilities tests cover loading records, searching, and category reports.
+
+The complete application was also compiled and tested through its main menu to check that the different parts work together.
+
+The results of the tests are recorded in `test_results.txt`.

@@ -1,95 +1,175 @@
 # Smart Campus Navigation and Facility Analytics System
-**Project 2 – Milestone 1**
+
+**Project 2 - Milestone 1**
 
 ## Project Overview
 
-This project is a C++ application designed to organize and manage campus information using different data structures. The system allows users to search for campus facilities, explore building connections, identify reachable buildings, and view academic department information.
+This project is a C++ program that helps organize information about a university campus. It uses different data structures to manage facilities, show connections between campus buildings, and organize academic departments.
+
+Users can look up facilities, view reports, find paths between buildings, and add or search for departments.
 
 ## Data Structures Used
 
-**1. Custom Hash Table**
+### 1. Custom Hash Table
 
-Stores campus facility information and allows users to search for facilities using their unique IDs.
+- Stores facility information using facility IDs.
+- Allows users to search for facilities.
+- Keeps track of hash table collisions.
 
-**2. Campus Graph**
+### 2. Campus Graph
 
-Uses an undirected graph represented by an adjacency list. Each building is a vertex, and each connection between buildings is an edge. Breadth-First Search (BFS) is used to identify reachable buildings and calculate their distances.
+- Stores campus buildings and the connections between them.
+- Uses an adjacency list to keep track of which buildings are connected.
+- Displays the campus graph and its statistics.
+- Uses BFS to find which buildings can be reached from a starting building.
+- Finds the shortest path between two buildings.
+- Reports graph connectivity, isolated buildings, and connected components.
 
-**3. Department Tree**
+### 3. Department Tree
 
-Uses a general tree to represent the academic department hierarchy. Each department can have multiple child departments. The system supports adding, searching, and displaying departments using preorder traversal.
+- Stores the university's department structure.
+- Allows users to add and search for departments.
+- Displays departments using preorder, postorder, and level-order traversal.
+- Shows the total number of departments, leaves, and the tree height.
+- Includes a destructor to free the memory used by the tree.
 
-## Milestone 1 Features
+## Application Features
 
-- Load campus information from text files.
-- Display all campus facilities.
-- Search for facilities by ID.
-- Display campus buildings and their connections.
-- Show total buildings, connections, and building degrees.
-- Use BFS to find reachable buildings.
-- Add and search academic departments.
-- Display the department hierarchy.
-- Perform preorder traversal.
+- Loads buildings, connections, facilities, and departments from text files.
+- Displays all facilities.
+- Searches for facilities by ID, name, or category.
+- Shows a report of facility categories and their counts.
+- Displays campus buildings and their connections.
+- Shows graph statistics and connectivity information.
+- Uses BFS to find reachable buildings.
+- Finds the shortest path between buildings.
+- Allows users to add and search for departments.
+- Displays the department tree in three different traversal orders.
+- Shows department tree statistics.
+- Checks for invalid input, duplicate records, and missing references.
+
+## Main Menu
+
+The program provides the following options:
+
+1. View all facilities
+2. Search facility by ID
+3. Search facility by name
+4. Search facility by category
+5. View campus graph
+6. Display graph counts and degrees
+7. Find reachable buildings (BFS)
+8. Find shortest path (BFS)
+9. Add department
+10. Search department
+11. Display department hierarchy
+12. Preorder traversal
+13. Postorder traversal
+14. Level-order traversal
+15. Department statistics
+16. Facility category report
+17. Graph connectivity report
+18. Exit
 
 ## Project File Structure
 
-```text
+   text
 Smart-Campus-Navigation-and-Facility-Analytics-System/
-│
-├── data/
-│   ├── buildings.txt
-│   ├── connections.txt
-│   ├── facilities.txt
-│   └── departments.txt
-│
-├── include/
-│   ├── CampusGraph.h
-│   └── DepartmentTree.h
-│
-├── src/
-│   ├── CampusGraph.cpp
-│   ├── DepartmentTree.cpp
-│   └── main.cpp
-│
-├── tests/
-│   ├── CampusGraphTest.cpp
-│   └── DepartmentTreeTest.cpp
-│
-├── testdata/
-├── README.txt
-├── CONTRIBUTIONS.txt
-├── design_document.txt
-├── test_results.txt
-└── .gitignore
-```
+|
+|-- data/
+|   |-- buildings.txt
+|   |-- connections.txt
+|   |-- facilities.txt
+|   |-- departments.txt
+|
+|-- include/
+|   |-- CampusGraph.h
+|   |-- DepartmentTree.h
+|   |-- Facilities.h
+|   |-- FacilitiesManager.h
+|   |-- HashTable.h
+|
+|-- src/
+|   |-- CampusGraph.cpp
+|   |-- DepartmentTree.cpp
+|   |-- FacilitiesManager.cpp
+|   |-- HashTable.cpp
+|
+|-- tests/
+|   |-- CampusGraphTest.cpp
+|   |-- DepartmentTreeEdgeTest.cpp
+|   |-- DepartmentTreeTest.cpp
+|   |-- FacilitiesTest.cpp
+|
+|-- testdata/
+|   |-- CONTRIBUTIONS.txt
+|   |-- design_document.txt
+|   |-- README.txt
+|
+|-- main.cpp
+|-- README.md
+|-- test_results.txt
+|-- .gitignore
 
-Additional facility and hash-table source files will be included as the team completes integration.
 
 ## Compilation and Execution
 
 The project is written in C++ and can be compiled using g++.
 
-To compile and run the Campus Graph module independently, from the project root directory:
+From the main project folder, run:
 
-```bash
-g++ -std=c++17 src/CampusGraph.cpp tests/CampusGraphTest.cpp -o campus_graph_test
-./campus_graph_test
-```
+   bash
+g++ -Wall -Wextra -g -Iinclude main.cpp src/*.cpp -o SmartCampus.exe
 
-The complete application will use a shared `main.cpp` that integrates the facility, graph, and department modules. The final Milestone 1 build command will be added after integration.
 
-The complete application must also support an optional data-directory argument. Without an argument, it will load files from `data/`.
+To start the program in PowerShell:
+
+  powershell
+.\SmartCampus.exe
+
+
+The program loads its information from the text files in the `data/` folder.
+
+## Testing
+
+We created separate test files to check the facility manager, campus graph, and department tree.
+
+The tests can be compiled from the main project folder using the following commands.
+
+**Campus Graph**
+
+   bash
+g++ -Wall -Wextra -g -Iinclude src/CampusGraph.cpp tests/CampusGraphTest.cpp -o CampusGraphTest.exe
+
+
+**Department Tree**
+
+   bash
+g++ -Wall -Wextra -g -Iinclude src/DepartmentTree.cpp tests/DepartmentTreeTest.cpp -o DepartmentTreeTest.exe
+
+
+**Department Tree Edge Cases**
+
+  bash
+g++ -Wall -Wextra -g -Iinclude src/DepartmentTree.cpp tests/DepartmentTreeEdgeTest.cpp -o DepartmentTreeEdgeTest.exe
+
+
+**Facilities**
+
+  bash
+g++ -Wall -Wextra -g -Iinclude src/FacilitiesManager.cpp src/HashTable.cpp tests/FacilitiesTest.cpp -o FacilitiesTest.exe
+
+
+The results from our testing are recorded in `test_results.txt`.
 
 ## Team Contributions
 
-**Member A - Lucy Naggayi:** Facility database, custom hash table, and facility ID search.
-
-**Member B – Catarina Antonio:** Campus graph, adjacency list, graph statistics, BFS reachability, and graph testing.
-
-**Member C - Daniela Cortez:** Department tree, department operations, and preorder traversal.
+- **Member A - Lucy Naggayi:** Worked on the facility database, custom hash table, and facility ID searches.
+- **Member B - Catarina Antonio:** Worked on the campus graph, building connections, graph statistics, BFS, and graph testing.
+- **Member C - Daniela Cortez:** Worked on the department tree, adding and searching departments, tree traversals, and department statistics.
 
 ## Additional Information
 
-The program reads campus data from external text files rather than hard-coded records. It includes validation for invalid records and is designed to handle missing files, duplicate entries, and unknown references without crashing.
+The program gets its information from text files in the `data/` folder instead of having all the records built into the code. It also checks for problems such as invalid records, duplicate entries, missing files, and references to buildings or departments that do not exist.
 
-The project is developed collaboratively using GitHub, with each team member responsible for implementing and testing their assigned module.
+Our team worked on the project through GitHub, with each member responsible for developing and testing their assigned part.

@@ -1,4 +1,5 @@
 
+
 #include "../include/CampusGraph.h"
 
 #include <iostream>
@@ -9,7 +10,7 @@
 
 using namespace std;
 
-//Remove whitespace around name.
+// Remove whitespace around name.
 static string trim(const string& value) {
     size_t first = value.find_first_not_of(" \t\r\n");
 
@@ -19,7 +20,7 @@ static string trim(const string& value) {
     return value.substr(first, last - first + 1);
 }
 
-//Comparison.
+// Comparison.
 static string normalize(const string& value) {
     string result = trim(value);
 
@@ -31,7 +32,7 @@ static string normalize(const string& value) {
     return result;
 }
 
-//Search building by name.
+// Search building by name.
 int CampusGraph::findBuilding(const string& name) const {
     string target = normalize(name);
 
@@ -43,7 +44,7 @@ int CampusGraph::findBuilding(const string& name) const {
     return -1;
 }
 
-//Buildings and reject invalid records.
+// Buildings and reject invalid records.
 void CampusGraph::loadBuildings(const string& filename) {
     ifstream file(filename);
     int accepted = 0;
@@ -74,7 +75,8 @@ void CampusGraph::loadBuildings(const string& filename) {
 
         if (!reason.empty()) {
             rejected++;
-            cout << "Warning: " << filename << " line " << lineNumber << ": " << reason << endl;
+            cout << "Warning: " << filename << " line " << lineNumber
+                 << ": " << reason << endl;
             continue;
         }
 
@@ -83,10 +85,11 @@ void CampusGraph::loadBuildings(const string& filename) {
         accepted++;
     }
 
-    cout << filename << ": " << accepted << " accepted, " << rejected << " rejected\n";
+    cout << filename << ": " << accepted << " accepted, "
+         << rejected << " rejected\n";
 }
 
-//Undirected building connections.
+// Undirected building connections.
 void CampusGraph::loadConnections(const string& filename) {
     ifstream file(filename);
     int accepted = 0;
@@ -130,14 +133,16 @@ void CampusGraph::loadConnections(const string& filename) {
                     reason = "Unknown building";
                 else if (a == b)
                     reason = "Self-connection";
-                else if (find(adjacency[a].begin(), adjacency[a].end(), b) != adjacency[a].end())
+                else if (find(adjacency[a].begin(),
+                              adjacency[a].end(), b) != adjacency[a].end())
                     reason = "Duplicate connection";
             }
         }
 
         if (!reason.empty()) {
             rejected++;
-            cout << "Warning: " << filename << " line " << lineNumber << ": " << reason << endl;
+            cout << "Warning: " << filename << " line " << lineNumber
+                 << ": " << reason << endl;
             continue;
         }
 
@@ -147,10 +152,11 @@ void CampusGraph::loadConnections(const string& filename) {
         accepted++;
     }
 
-    cout << filename << ": " << accepted << " accepted, " << rejected << " rejected\n";
+    cout << filename << ": " << accepted << " accepted, "
+         << rejected << " rejected\n";
 }
 
-//Display building and neighbors.
+// Display building and neighbors.
 void CampusGraph::displayGraph() const {
     if (buildings.empty()) {
         cout << "No buildings are loaded.\n";
@@ -173,17 +179,103 @@ void CampusGraph::displayGraph() const {
     }
 }
 
-//Graph stats.
+// Graph stats.
 void CampusGraph::displayGraphStats() const {
     cout << "Total buildings: " << buildings.size() << endl;
     cout << "Total connections: " << connectionCount << endl;
 
     for (int i = 0; i < static_cast<int>(buildings.size()); i++) {
-        cout << buildings[i] << " - Degree: " << adjacency[i].size() << endl;
+        cout << buildings[i] << " - Degree: "
+             << adjacency[i].size() << endl;
     }
 }
 
-//BFS.
+// Display campus connectivity report.
+void CampusGraph::connectivityReport() const {
+    cout << "\n===== CAMPUS CONNECTIVITY REPORT =====\n";
+
+    if (buildings.empty()) {
+        cout << "No buildings are loaded." << endl;
+        cout << "Total buildings: 0" << endl;
+        cout << "Total connections: 0" << endl;
+        cout << "Connected components: 0" << endl;
+        return;
+    }
+
+    int highestDegree = 0;
+    int isolatedCount = 0;
+
+    cout << "Total buildings: " << buildings.size() << endl;
+    cout << "Total connections: " << connectionCount << endl;
+
+    // Display each building's degree and find the highest degree.
+    for (int i = 0; i < static_cast<int>(buildings.size()); i++) {
+        int degree = static_cast<int>(adjacency[i].size());
+
+        cout << buildings[i] << " - Degree: " << degree << endl;
+
+        if (degree > highestDegree) {
+            highestDegree = degree;
+        }
+
+        if (degree == 0) {
+            isolatedCount++;
+        }
+    }
+
+    // Display every building tied for the highest degree.
+    cout << "\nHighest degree: " << highestDegree << endl;
+    cout << "Building(s) with the most connections:" << endl;
+
+    for (int i = 0; i < static_cast<int>(buildings.size()); i++) {
+        if (static_cast<int>(adjacency[i].size()) == highestDegree) {
+            cout << "- " << buildings[i] << endl;
+        }
+    }
+
+    // List isolated buildings by name.
+    cout << "\nIsolated buildings:" << endl;
+
+    if (isolatedCount == 0) {
+        cout << "None" << endl;
+    } else {
+        for (int i = 0; i < static_cast<int>(buildings.size()); i++) {
+            if (adjacency[i].empty()) {
+                cout << "- " << buildings[i] << endl;
+            }
+        }
+    }
+
+    // Count connected components using BFS.
+    vector<bool> visited(buildings.size(), false);
+    int components = 0;
+
+    for (int i = 0; i < static_cast<int>(buildings.size()); i++) {
+        if (!visited[i]) {
+            components++;
+
+            queue<int> q;
+            visited[i] = true;
+            q.push(i);
+
+            while (!q.empty()) {
+                int current = q.front();
+                q.pop();
+
+                for (int neighbor : adjacency[current]) {
+                    if (!visited[neighbor]) {
+                        visited[neighbor] = true;
+                        q.push(neighbor);
+                    }
+                }
+            }
+        }
+    }
+
+    cout << "\nConnected components: " << components << endl;
+}
+
+// BFS.
 void CampusGraph::bfsReachable(const string& start) const {
     int startIndex = findBuilding(start);
 
@@ -206,7 +298,8 @@ void CampusGraph::bfsReachable(const string& start) const {
         int current = q.front();
         q.pop();
 
-        cout << buildings[current] << " (distance " << distance[current] << ")\n";
+        cout << buildings[current] << " (distance "
+             << distance[current] << ")\n";
 
         reachable++;
 
@@ -219,6 +312,95 @@ void CampusGraph::bfsReachable(const string& start) const {
         }
     }
 
-    cout << "Reachable: " << reachable << " of " << buildings.size() << " buildings" << endl;
+    cout << "Reachable: " << reachable << " of "
+         << buildings.size() << " buildings" << endl;
 }
 
+// Find the shortest path between two buildings using BFS.
+void CampusGraph::shortestPath(
+    const string& start,
+    const string& destination
+) const {
+    int startIndex = findBuilding(start);
+    int destinationIndex = findBuilding(destination);
+
+    // Check that both buildings exist.
+    if (startIndex == -1) {
+        cout << "Error: Unknown starting building: "
+             << trim(start) << endl;
+        return;
+    }
+
+    if (destinationIndex == -1) {
+        cout << "Error: Unknown destination building: "
+             << trim(destination) << endl;
+        return;
+    }
+
+    // Same starting and destination building.
+    if (startIndex == destinationIndex) {
+        cout << "Shortest path: " << buildings[startIndex] << endl;
+        cout << "Distance: 0 connections" << endl;
+        return;
+    }
+
+    vector<bool> visited(buildings.size(), false);
+    vector<int> parent(buildings.size(), -1);
+    queue<int> q;
+
+    visited[startIndex] = true;
+    q.push(startIndex);
+
+    // BFS finds a shortest path in an unweighted graph.
+    while (!q.empty()) {
+        int current = q.front();
+        q.pop();
+
+        for (int neighbor : adjacency[current]) {
+            if (!visited[neighbor]) {
+                visited[neighbor] = true;
+                parent[neighbor] = current;
+
+                if (neighbor == destinationIndex) {
+                    q = queue<int>();
+                    break;
+                }
+
+                q.push(neighbor);
+            }
+        }
+    }
+
+    // Destination was never reached.
+    if (!visited[destinationIndex]) {
+        cout << "No path exists between "
+             << buildings[startIndex] << " and "
+             << buildings[destinationIndex] << "." << endl;
+        return;
+    }
+
+    // Reconstruct the shortest path.
+    vector<int> path;
+
+    for (int current = destinationIndex;
+         current != -1;
+         current = parent[current]) {
+        path.push_back(current);
+    }
+
+    reverse(path.begin(), path.end());
+
+    cout << "Shortest path: ";
+
+    for (size_t i = 0; i < path.size(); i++) {
+        if (i > 0) {
+            cout << " -> ";
+        }
+
+        cout << buildings[path[i]];
+    }
+
+    cout << endl;
+    cout << "Distance: " << path.size() - 1
+         << " connections" << endl;
+}
